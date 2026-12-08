@@ -82,3 +82,11 @@ Sample of the final unique catalog:
 - Dataset: [Fashion Product Images (Small)](https://www.kaggle.com/code/sahandakramipour/fashion-product-images-small) — Kaggle
 
 ## Repo Structure
+├── README.md                     <- you are here
+├── notebook/
+│   └── Day2_Product_Intelligence_System.ipynb   <- full source code, all 3 tasks
+├── report/
+│   └── REPORT.md                 <- detailed write-up: problem, approach, limitations per task
+└── assets/
+├── architecture_diagram.png
+└── screenshots/               <- real output screenshots from the notebook run
