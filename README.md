@@ -1,7 +1,7 @@
 # AI Product Intelligence System
 
 An AI-powered system for e-commerce catalogs that understands products from images, generates metadata, and powers three advanced retrieval features — all built on a single shared **CLIP** embedding backbone.
-Made this [roject capable of doing 2 important tasks
+Made this project capable of doing 2 important tasks
 
 ![Architecture Diagram](assets/architecture_diagram.png)
 
