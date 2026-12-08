@@ -1,13 +1,12 @@
 # AI Product Intelligence System
 
 An AI-powered system for e-commerce catalogs that understands products from images, generates metadata, and powers three advanced retrieval features — all built on a single shared **CLIP** embedding backbone.
-Made this project capable of doing 2 important tasks
 
 ![Architecture Diagram](assets/architecture_diagram.png)
 
 ## Overview
 
-The base system (Day 1) takes a product image and produces a category + description using multimodal models (CLIP / BLIP). This project (Day 2) extends it with three advanced features, all reusing the same CLIP embeddings so nothing is computed twice:
+The system operates in two core stages: first, taking a product image and producing a category + description using multimodal models (**CLIP / BLIP**); second, extending those embeddings into three advanced retrieval features without computing anything twice:
 
 | Feature | What it does |
 |---|---|
@@ -23,7 +22,7 @@ CLIP embeds **images and text into the same vector space**. That single property
 
 ## Task 1 — Smart Product Recommendation Engine
 
-**Problem:** the base system finds visually *similar* products. Real platforms also need to recommend *complementary* products — items commonly bought together.
+**Problem:** standard visual search finds visually *similar* products. Real platforms also need to recommend *complementary* products — items commonly bought together.
 
 **Approach (hybrid, and why):** this dataset has no purchase/transaction history, so genuine "bought-together" data doesn't exist. The system uses a two-stage design instead:
 1. **Rule-based category-pairing map** — domain knowledge of which categories are complementary (Footwear → Socks, Watches, Bags, …)
@@ -83,34 +82,3 @@ Sample of the final unique catalog:
 - Dataset: [Fashion Product Images (Small)](https://www.kaggle.com/code/sahandakramipour/fashion-product-images-small) — Kaggle
 
 ## Repo Structure
-
-```
-.
-├── README.md                     <- you are here
-├── notebook/
-│   └── Day2_Product_Intelligence_System.ipynb   <- full source code, all 3 tasks
-├── report/
-│   └── REPORT.md                 <- detailed write-up: problem, approach, limitations per task
-└── assets/
-    ├── architecture_diagram.png
-    └── screenshots/               <- real output screenshots from the notebook run
-```
-
-## Running it yourself
-
-This notebook is built for **Google Colab** (free GPU, no local setup):
-
-1. Open [colab.research.google.com](https://colab.research.google.com) → **File → Upload notebook** → select `notebook/Day2_Product_Intelligence_System.ipynb`
-2. `Runtime → Change runtime type → T4 GPU`
-3. Get a Kaggle API token: kaggle.com → profile → **Settings → API → Create New Token** (downloads `kaggle.json`)
-4. **Run all** — it will pause once to ask you to upload `kaggle.json`, then continue automatically through all three tasks
-
-## Limitations & Future Work
-
-- The recommendation category-pairing map is manually curated; a production system would learn it from real order co-occurrence data (market-basket analysis).
-- The duplicate-detection threshold (0.97) was set empirically; it should be tuned against labeled duplicate pairs, and can blur into "same style, different brand" matches at lower thresholds (see [report](report/REPORT.md) for a real example of this).
-- Task 2 and Task 3 use a full pairwise/linear scan over the sampled catalog; production scale would use an approximate-nearest-neighbor index (e.g. FAISS) instead.
-
-## License
-
-MIT — feel free to reuse or build on this.
